@@ -12,7 +12,7 @@ This project aims to compare different Broad Phase Collision Strategies in 2D sp
 Spatial Partitioning is one very popular way to separate which collision pairs are most likely to collide in a frame. As the name implies, the algorithm separates the space in which the objects-to-be-checked are moving into sections (partitions) and uses them to group collision pairs close to each other. This project will focus on two specific way to partition space. The uniform grid and the Quad tree. 
 
 ## Uniform Grid
-![show the ](url)
+![scrrenshot of unity scene space displaying gizmos of a grid separating circles into spaces and showing object counts per grid space](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/Screenshot%202025-12-06%20132958.png)
 
 ## Quadtree
 

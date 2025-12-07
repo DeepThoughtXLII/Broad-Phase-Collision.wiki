@@ -40,8 +40,11 @@ When 30 seconds have passed in real time the simulation stops on its own. The gr
 
 ![diagram1000](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram1k.png)
 
+![fpsComparison](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/averageFpsComparison.png)
+
 ## Evaluation
-It can easily be observed that both BPC strategies are a clear improvement upon the linear/no broad phase collision strategy. As more objects are part of the simulation, the gap between the control and the quadtree/uniform grid partitioning gets bigger. Collision detection with BPC scales much better. The uniform grid partitioning strategy also performs better than the quadtree. This is likely due to the computation of the quadtree every frame as opposed to the uniform grid which merely gets updated. A big advantage the quadtree would usually have over the uniform grid is its advantage in only partitioning more space in areas where this is needed and dynamically scaling cell sizes. The simulation of balls were evenly distributed in this test. 
+It can easily be observed that both BPC strategies are a clear improvement over the linear/no broad phase collision strategy. As more objects are part of the simulation, the gap between the control and the quadtree/uniform grid partitioning gets bigger. Collision detection with BPC scales much better. The uniform grid partitioning strategy also performs better than the quadtree. This is likely due to the computation of the quadtree every frame as opposed to the uniform grid, which merely gets updated. A big advantage the quadtree would usually have over the uniform grid is its advantage in only partitioning more space in areas where this is needed and dynamically scaling cell sizes. The simulation of balls was evenly distributed in this test.
+In the final comparison of the average fps over each different system, it can be observed that the gap between each strategy and especially the uniform grid and quadtree, decreases as object amounts scale. This is likely due to the grid getting updated taking longer as more grid cells are needed to divide the larger space and accommodate the objects, since the simulation tries to largely maintain the density of objects in space as it scales up
 
 # Sources
 [Quadtree Explanation, MrHeyheyhey27](https://www.youtube.com/watch?v=jxbDYxm-pXg)

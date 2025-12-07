@@ -13,7 +13,7 @@ Spatial Partitioning is one very popular way to separate which collision pairs a
 
 ## Uniform Grid
 
-![screenshot of unity scene space displaying gizmos of a grid separating circles into spaces and showing object counts per grid space](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/Screenshot%202025-12-06%20132958.png)
+![screenshot of unity scene space displaying gizmos of a grid separating circles into spaces and showing object counts per grid space](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/Screenshot%202025-12-07%20225734.png)
 
 Using a uniform grid, to divide the game space into even squares, ensures simple updating of the grid and the positions of object inside the grid.
 In this implementation of the uniform grid, we assume a grid over the entire coordinate space and calculate the object position with regard to the grid coordinates in order to determine which objects are contained in the same vicinity. A dictionary keeps track of occupied cell coordinates and related object lists of cell occupants. This represents the grid and makes the look-ups fast. 
@@ -21,7 +21,7 @@ In this implementation of the uniform grid, we assume a grid over the entire coo
 
 ## Quadtree
 
-![screenshot of unity scene space displaying gizmos of a grid separating circles into spaces and showing object counts per grid space](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/Screenshot%202025-12-06%20132958.png)
+![screenshot of unity scene space displaying gizmos of a grid separating circles into spaces and showing object counts per grid space](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/Screenshot%202025-12-07%20225818.png)
 
 A quad tree recursively separates the collision space into grids of four spaces, when necessary. Essentially, it checks each space for its size and/or the number of objects occupying it. If a cell is occupied by too many objects and has not reached a minimum size yet, it gets split in four again. Then we check those new cells again and those again. This results in a tree structure of quads (because each cell is divided into 4) which is where the name comes from. This strategy is good, because it separates only the space that needs it and accounts especially for situations, when objects are grouped close together as the partitioning scales with the distribution of objects.
 

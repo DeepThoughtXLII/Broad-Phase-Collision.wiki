@@ -32,7 +32,7 @@ This implementation of different BPC strategies was developed with C# in Unity, 
 I am comparing the performance of different spatial partitioning strategies with regard to time per frame.
 The observed simulation spawns circles contained evenly in a space. Each circle shares the same velocity, but moves into a random direction.
 After each frame, the amount of collision checks and frame time get saved. This results in shorter graphs for lower average fps.
-When 30 seconds have passed in real time the simulation stops on its own.
+When 30 seconds have passed in real time the simulation stops on its own. The graph labelled "linear" shows linear collision detection (in that each object is checked against all other objects (linearly)). It represents the control to the other two graphs.
 
 ![diagram300](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram300.png)
 

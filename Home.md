@@ -23,7 +23,7 @@ Spatial Partitioning is one very popular way to separate which collision pairs a
 
 ![diagram500](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram500.png)
 
-![diagram1000](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram1000.png)
+![diagram1000](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram1kpng)
 ## Evaluation
 
 # Sources

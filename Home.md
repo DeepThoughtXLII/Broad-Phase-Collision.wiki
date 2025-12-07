@@ -1,4 +1,4 @@
-# Broad Phase Collision Detection
+# Broad Phase Collision (BPC)
 Collision detection in games or simulations is usually divided into two main phases: the broad phase and the narrow phase.
 
 Broad-phase collision detection determines which objects might collide. It reduces the number of checks by filtering out pairs that are far apart.

@@ -23,9 +23,11 @@ Spatial Partitioning is one very popular way to separate which collision pairs a
 ## Evaluation
 
 # Sources
-[Quadtree Explanation - MrHeyheyhey27](https://www.youtube.com/watch?v=jxbDYxm-pXg)
+[Quadtree Explanation, MrHeyheyhey27](https://www.youtube.com/watch?v=jxbDYxm-pXg)
 
-[Real-time Collision Detection - Chris Ercison](http://www.r-5.org/files/books/computers/algo-list/realtime-3d/Christer_Ericson-Real-Time_Collision_Detection-EN.pdf)
+[Real-time Collision Detection, Chris Ercison](http://www.r-5.org/files/books/computers/algo-list/realtime-3d/Christer_Ericson-Real-Time_Collision_Detection-EN.pdf)
 
 [Broadmark: A Testing Framework for Broad-Phase Collision
-Detection Algorithms - Ygor Rebouças Serpa, Maria Andréia Formico Rodrigues](https://diglib.eg.org/server/api/core/bitstreams/d1ac9824-285d-4dfa-8184-17e165bdacfd/content)
+Detection Algorithms, Ygor Rebouças Serpa, Maria Andréia Formico Rodrigues](https://diglib.eg.org/server/api/core/bitstreams/d1ac9824-285d-4dfa-8184-17e165bdacfd/content)
+
+[Quadtrees - Blazingly Fast Collision, Rust without rust](https://www.youtube.com/watch?v=vfs6qRP2bSU)

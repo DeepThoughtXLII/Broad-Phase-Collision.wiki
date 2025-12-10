@@ -34,11 +34,11 @@ The observed simulation spawns circles contained evenly in a space. Each circle 
 After each frame, the amount of collision checks and frame time get saved. This results in shorter graphs for lower average fps.
 When 30 seconds have passed in real time the simulation stops on its own. The graph labelled "linear" shows linear collision detection (in that each object is checked against all other objects (linearly)). It represents the control to the other two graphs.
 
-![diagram300](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram300.png)
+![](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/chart100Frametime.png)
 
-![diagram500](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram500.png)
+![diagram500](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/100CollisionChecksAll.png)
 
-![diagram1000](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/diagram1k.png)
+![diagram1000](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/100collisionChecks.png)
 
 ![fpsComparison](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/averageFpsComparison.png)
 

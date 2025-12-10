@@ -34,13 +34,20 @@ The observed simulation spawns circles contained evenly in a space. Each circle 
 After each frame, the amount of collision checks and frame time get saved. This results in shorter graphs for lower average fps.
 When 30 seconds have passed in real time the simulation stops on its own. The graph labelled "linear" shows linear collision detection (in that each object is checked against all other objects (linearly)). It represents the control to the other two graphs.
 
-![](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/chart100Frametime.png)
-
-![diagram500](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/100CollisionChecksAll.png)
-
-![diagram1000](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/100collisionChecks.png)
-
-![fpsComparison](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/averageFpsComparison.png)
+![collSim100.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim100.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim200.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim400.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim800.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck100.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck200.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck400.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck800.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck100All.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck200All.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck400All.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck800All.png)
+![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/standardDev.png)
+![avgFPS.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/avgFPS.png)
 
 ## Evaluation
 It can easily be observed that both BPC strategies are a clear improvement over the linear/no broad phase collision strategy. As more objects are part of the simulation, the gap between the control and the quadtree/uniform grid partitioning gets bigger. Collision detection with BPC scales much better. The uniform grid partitioning strategy also performs better than the quadtree. This is likely due to the computation of the quadtree every frame as opposed to the uniform grid, which merely gets updated. A big advantage the quadtree would usually have over the uniform grid is its advantage in only partitioning more space in areas where this is needed and dynamically scaling cell sizes. The simulation of balls was evenly distributed in this test.

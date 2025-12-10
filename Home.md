@@ -28,40 +28,54 @@ A quad tree recursively separates the collision space into grids of four spaces,
 # Program Structure
 This implementation of different BPC strategies was developed with C# in Unity, but exists completely separate of the Unity collision system.
 
-# Quadtrees vs Uniform Grid. With the Implementation of the uniform grid to only compute occupied cells and the quad tree being uniquely suited to partition space and prioritizing grouped areas. It is interesting to evaluate the difference in performance and efficiency in minimizing collision checks.
+# Quadtrees vs Uniform Grid. 
+With the Implementation of the uniform grid to only compute occupied cells and the quad tree being uniquely suited to partition space and prioritizing grouped areas. It is interesting to evaluate the difference in performance and efficiency in minimizing collision checks.
 
-#frametime(s) / frames for objects 100/200/400/800
+## frametime(s) / frames for objects 100/200/400/800
 For this first analysis, I am comparing the performance of the quad tree and uniform grid by recording the frame time in seconds per frame.
 The observed simulation spawns circles contained evenly in a space. Each circle shares the same speed, but moves into a random direction.
 After each frame, the amount of frame time passed gets saved. This results in shorter graphs for lower average fps.
 When 30 seconds have passed in real time the simulation stops on its own. The graph labelled "linear" shows linear collision detection (in that each object is checked against all other objects (linearly)). It represents the control to the other two graphs.
 
+_chart 1 - collision simulation of 100 circles_
 ![collSim100.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim100.png)
 
-
+_chart 2 - collision simulation of 200 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim200.png)
 
-
+_chart 3 - collision simulation of 400 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim400.png)
 
-
+_chart 4 - collision simulation of 800 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collSim800.png)
 
-
+_chart 5 - average frames per second comparing different obj counts_
 ![avgFPS.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/avgFPS.png)
 
-#collision checks / frames for objects 100/200/400/800
+## Conclusion
+It can easily be observed that both BPC strategies are a clear improvement over the linear/no broad phase collision strategy. As more objects are part of the simulation, the gap between the control and the quadtree/uniform grid partitioning gets bigger. Collision detection with BPC scales much better than linear collision checking.
 
+The uniform grid partitioning strategy also performs better than the quadtree. This is could be due to the computation of the quadtree every frame as opposed to the uniform grid, which merely gets updated. A big advantage the quadtree would usually have over the uniform grid is its advantage in only partitioning more space in areas where this is needed and dynamically scaling cell sizes. The simulation of balls was evenly distributed in this test.
+In the final comparison of the average fps over each different system, it can be observed that the gap between each strategy and especially the uniform grid and quadtree, decreases as object amounts scale. This is likely due to the grid getting updated taking longer as more grid cells are needed to divide the larger space and accommodate the objects. Since the simulation tries to largely maintain the density of objects in space as it scales up.
+
+# collision checks / frames for objects 100/200/400/800
+
+_chart 6 - collision checks for 100 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck100.png)
+
+_chart 7 - collision checks for 200 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck200.png)
+
+_chart 8 - collision checks for 400 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck400.png)
+
+_chart 9 - collision checks for 800 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck800.png)
 
+_chart 10 - standard deviation of collision checks_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/standardDev.png)
 
 ## Evaluation
-It can easily be observed that both BPC strategies are a clear improvement over the linear/no broad phase collision strategy. As more objects are part of the simulation, the gap between the control and the quadtree/uniform grid partitioning gets bigger. Collision detection with BPC scales much better. The uniform grid partitioning strategy also performs better than the quadtree. This is likely due to the computation of the quadtree every frame as opposed to the uniform grid, which merely gets updated. A big advantage the quadtree would usually have over the uniform grid is its advantage in only partitioning more space in areas where this is needed and dynamically scaling cell sizes. The simulation of balls was evenly distributed in this test.
-In the final comparison of the average fps over each different system, it can be observed that the gap between each strategy and especially the uniform grid and quadtree, decreases as object amounts scale. This is likely due to the grid getting updated taking longer as more grid cells are needed to divide the larger space and accommodate the objects, since the simulation tries to largely maintain the density of objects in space as it scales up
 
 # Sources
 [Quadtree Explanation, MrHeyheyhey27](https://www.youtube.com/watch?v=jxbDYxm-pXg)

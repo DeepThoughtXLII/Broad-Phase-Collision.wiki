@@ -52,13 +52,16 @@ _chart 4 - collision simulation of 800 circles_
 _chart 5 - average frames per second comparing different obj counts_
 ![avgFPS.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/avgFPS.png)
 
-## Conclusion
+## Evaluation
 It can easily be observed that both BPC strategies are a clear improvement over the linear/no broad phase collision strategy. As more objects are part of the simulation, the gap between the control and the quadtree/uniform grid partitioning gets bigger. Collision detection with BPC scales much better than linear collision checking.
 
 The uniform grid partitioning strategy also performs better than the quadtree. This is could be due to the computation of the quadtree every frame as opposed to the uniform grid, which merely gets updated. A big advantage the quadtree would usually have over the uniform grid is its advantage in only partitioning more space in areas where this is needed and dynamically scaling cell sizes. The simulation of balls was evenly distributed in this test.
 In the final comparison of the average fps over each different system, it can be observed that the gap between each strategy and especially the uniform grid and quadtree, decreases as object amounts scale. This is likely due to the grid getting updated taking longer as more grid cells are needed to divide the larger space and accommodate the objects. Since the simulation tries to largely maintain the density of objects in space as it scales up.
 
+Looking at the average fps (chart 5), the performance of the quad tree and uniform grid aren't marginally better at large circle amounts. This could be due to the amount of objects requiring updating in the spatial structures (grid/tree). The updating of circle positions and partitioning in groups is O(n). 
+
 # collision checks / frames for objects 100/200/400/800
+Another metric to evaluate and compare both strategies beside fps is the amount of collision checks performed. This metric helps determine which strategy is the most efficient in its role as Broad Phase Collision Detection, but does fail to take into account other aspects of each strategy that might affect performance. This is why it is important not to look at in context of other metrics (like fps)). 
 
 _chart 6 - collision checks for 100 circles_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/collCheck100.png)
@@ -76,6 +79,10 @@ _chart 10 - standard deviation of collision checks_
 ![collSim200.png](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/blob/main/wiki_images/standardDev.png)
 
 ## Evaluation
+In this analysis, the linear control graph has been removed. Statistics including it can be observed at [this link](https://github.com/DeepThoughtXLII/Broad-Phase-Collision/tree/main/wiki_images) under the names collisonChecksXXXAll. It has been removed, because the high difference in numbers between linear checks makes it difficult to observe the other two graphs. Collision checks of the quad tree and uniform grid are much lower than for the linear control, however. This reinforces the assumption that the scaling of the uniform grid and quadtree in the previous analysis at high object counts is due to the clearing & updating of their respective structures. Further, in chart 10, which visualizes the standard deviation for each algorithm (the average deviation from the average collision count) it's possible to make another interesting observation. The uniform grid has a higher standard deviation than the quadtree, the control has no standard deviation as its collision checks are constant. A high standard deviation in this instance means, that the strategy is adaptable to more or less collision checks based on the density of objects in different spaces.
+
+# Conclusion
+Finally, it would be fascinating to dive deeper into the bottlenecks of updating the quad tree and uniform grid in order to improve their performance at high object counts. Further, it could also be interesting to explore some other metrics like memory usage.  
 
 # Sources
 [Quadtree Explanation, MrHeyheyhey27](https://www.youtube.com/watch?v=jxbDYxm-pXg)

@@ -28,7 +28,7 @@ A quad tree recursively separates the collision space into grids of four spaces,
 # Program Structure
 This implementation of different BPC strategies was developed with C# in Unity, but exists completely separate of the Unity collision system.
 
-# Quadtrees vs Uniform Grid. 
+# Quadtrees vs Uniform Grid
 With the Implementation of the uniform grid to only compute occupied cells and the quad tree being uniquely suited to partition space and prioritizing grouped areas. It is interesting to evaluate the difference in performance and efficiency in minimizing collision checks.
 
 ## frametime(s) / frames for objects 100/200/400/800
